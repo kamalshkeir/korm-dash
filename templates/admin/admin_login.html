@@ -3,7 +3,7 @@
 {{define "admin_title"}}Sign in{{end}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/login.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/login.css">
 <script>
     // Apply the persisted theme before the first paint to avoid a flash.
     (function () {
@@ -126,9 +126,9 @@
 {{end}}
 
 {{define "admin_js"}}
-<script src="{{$.static_url}}/admin/js/login.js"></script>
+<script src="{{$.StaticUrl}}/admin/js/login.js"></script>
 <script>
-    const handleSubmitLogin = initLogin("{{$.admin_path}}");
+    const handleSubmitLogin = initLogin("{{$.AdminPath}}");
     document.querySelector('.login-form').onsubmit = handleSubmitLogin;
 </script>
 {{end}}

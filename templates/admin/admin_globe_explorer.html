@@ -1,7 +1,7 @@
 {{template "admin_base" .}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/globe.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/globe.css">
 {{end}}
 
 {{define "admin_title"}}3D Globe Explorer{{end}}
@@ -11,7 +11,7 @@
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
         <app-header titre="3D Globe Explorer" username="{{.User.Username}}" email="{{.User.Email}}"
-            logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"></app-header>
+            logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"></app-header>
 
         <div class="admin-globe-full-page admin-globe-wrapper" id="admin-globe-wrapper">
             <!-- Floating Google Maps Style HUD -->
@@ -128,7 +128,7 @@
 
 {{define "admin_js"}}
 <script type="module">
-    import { GlobeExplorer } from '{{$.static_url}}/admin/js/GlobeExplorer.js';
+    import { GlobeExplorer } from '{{$.StaticUrl}}/admin/js/GlobeExplorer.js';
 
     window.globeExplorer = new GlobeExplorer({
         container: '#admin-globe-map',

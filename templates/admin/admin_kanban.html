@@ -1,7 +1,7 @@
 {{template "admin_base" .}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/kanban.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/kanban.css">
 {{end}}
 
 {{define "admin_title"}}Kanban{{end}}
@@ -11,8 +11,8 @@
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
         <app-header titre="{{.Board.Name}}" username="{{.User.Username}}" email="{{.User.Email}}"
-            logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"
-            return_url="{{$.admin_path}}/kanbans"></app-header>
+            logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"
+            return_url="{{$.AdminPath}}/kanbans"></app-header>
         <div class="content-area">
             <div class="kanban-board" id="kanbanBoard" data-board-id="{{.Board.Id}}">
                 <!-- To Do Column -->
@@ -130,10 +130,10 @@
 
 {{define "admin_js"}}
 <script>
-    var adminPath = "{{$.admin_path}}"
+    var adminPath = "{{$.AdminPath}}"
 </script>
-<script src="{{$.static_url}}/admin/components/Modal.js" type="module"></script>
-<script src="{{$.static_url}}/admin/js/kanban.js"></script>
+<script src="{{$.StaticUrl}}/admin/components/Modal.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/js/kanban.js"></script>
 <script>
     // Styles for Task Modal (same clean style as Boards)
     const taskModalStyle = `

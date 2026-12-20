@@ -6,32 +6,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- main css -->
-    <link rel="stylesheet" href="{{.static_url}}/admin/main.css">
+    <link rel="stylesheet" href="{{.StaticUrl}}/admin/main.css">
     {{template "admin_css" .}}
     <title>{{template "admin_title" .}} · KORM</title>
 </head>
 
-<body data-admin-path="{{$.admin_path}}" data-path="{{$.admin_path}}" data-table="{{$.table}}" data-pk="{{$.pk}}">
+<body data-admin-path="{{$.AdminPath}}" data-path="{{$.AdminPath}}" data-table="{{$.table}}" data-pk="{{$.pk}}">
     <div class="app-bg"></div>
     {{template "admin_main_content" .}}
 
     <!-- Components -->
-    <script src="{{.static_url}}/ksps.js"></script>
-    <script src="{{.static_url}}/admin/components/NavBar.js" type="module"></script>
-    <script src="{{.static_url}}/admin/components/AppHeader.js" type="module"></script>
-    <script src="{{.static_url}}/admin/components/SlidePanel.js" type="module"></script>
-    <script src="{{.static_url}}/admin/components/Notif.js" type="module"></script>
-    <script src="{{.static_url}}/admin/components/Ask.js"></script>
+    <script src="{{.StaticUrl}}/ksps.js"></script>
+    <script src="{{.StaticUrl}}/admin/components/NavBar.js" type="module"></script>
+    <script src="{{.StaticUrl}}/admin/components/AppHeader.js" type="module"></script>
+    <script src="{{.StaticUrl}}/admin/components/SlidePanel.js" type="module"></script>
+    <script src="{{.StaticUrl}}/admin/components/Notif.js" type="module"></script>
+    <script src="{{.StaticUrl}}/admin/components/Ask.js"></script>
 
     <!-- NAV in main-->
     <script>
-        var admdmdPartth = "{{.admin_path}}";
-        var traceEnabled = "{{.trace_enabled}}";
-        var terminalEnabled = "{{.terminal_enabled}}";
-        var kanbanEnabled = "{{.kanban_enabled}}";
-        var globeEnabled = "{{.globe_enabled}}";
+        var admdmdPartth = "{{.AdminPath}}";
+        var traceEnabled = "{{.TraceEnabled}}";
+        var terminalEnabled = "{{.TerminalEnabled}}";
+        var kanbanEnabled = "{{.KanbanEnabled}}";
+        var globeEnabled = "{{.GlobeEnabled}}";
     </script>
-    <script src="{{.static_url}}/admin/js/main.js"></script>
+    <script src="{{.StaticUrl}}/admin/js/main.js"></script>
     <!-- PWA -->
     <script>
         var isChromium = window.chrome;

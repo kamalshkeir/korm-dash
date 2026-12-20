@@ -3,14 +3,14 @@
 {{define "admin_title"}}Logs And Metrics{{end}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/logs.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/logs.css">
 {{end}}
 
 {{define "admin_main_content"}}
 <div class="app-layout">
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
-        <app-header titre="Logs And Metrics" username="{{.User.Username}}" email="{{.User.Email}}" logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"></app-header>
+        <app-header titre="Logs And Metrics" username="{{.User.Username}}" email="{{.User.Email}}" logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"></app-header>
         <div class="content-area">
             <div class="page-head">
                 <div>
@@ -135,6 +135,6 @@
 {{end}}
 
 {{define "admin_js"}}
-<script src="{{$.static_url}}/admin/js/metrics.js"></script>
-<script src="{{$.static_url}}/admin/js/logs.js"></script>
+<script src="{{$.StaticUrl}}/admin/js/metrics.js"></script>
+<script src="{{$.StaticUrl}}/admin/js/logs.js"></script>
 {{end}}

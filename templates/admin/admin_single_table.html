@@ -1,12 +1,12 @@
 {{template "admin_base" .}}
 
 {{define "admin_css"}}
-<link rel="preload" href="{{$.static_url}}/admin/components/jodit_editor_docache.min.css" as="style"
+<link rel="preload" href="{{$.StaticUrl}}/admin/components/jodit_editor_docache.min.css" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
 <noscript>
-    <link rel="stylesheet" href="{{$.static_url}}/admin/components/jodit_editor_docache.min.css">
+    <link rel="stylesheet" href="{{$.StaticUrl}}/admin/components/jodit_editor_docache.min.css">
 </noscript>
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/single-table.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/single-table.css">
 {{end}}
 
 {{define "admin_title"}}{{.table}}{{end}}
@@ -16,9 +16,9 @@
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
         <app-header
-            titre="<a href='{{$.admin_path}}/tables' class='crumb-link'>Tables</a><span class='crumb-sep'>/</span>{{$.table}}"
-            username="{{$.User.Username}}" email="{{$.User.Email}}" logout="{{$.admin_path}}/logout"
-            restart="{{$.admin_path}}/restart"></app-header>
+            titre="<a href='{{$.AdminPath}}/tables' class='crumb-link'>Tables</a><span class='crumb-sep'>/</span>{{$.table}}"
+            username="{{$.User.Username}}" email="{{$.User.Email}}" logout="{{$.AdminPath}}/logout"
+            restart="{{$.AdminPath}}/restart"></app-header>
         <div class="content-area">
 
             <div class="page-head table-page-head">
@@ -44,7 +44,7 @@
                     </p>
                 </div>
                 <div class="page-head-actions">
-                    <a class="btn" href="{{$.admin_path}}/export/{{$.table}}" title="Export as JSON">
+                    <a class="btn" href="{{$.AdminPath}}/export/{{$.table}}" title="Export as JSON">
                         <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
                         Export
                     </a>
@@ -78,7 +78,7 @@
                     Related tables
                 </span>
                 {{range .relations}}
-                <a class="rel-chip {{if eq .Kind "belongs_to"}}out{{else}}in{{end}}" href="{{$.admin_path}}/tables/{{.Other}}" data-table="{{.Other}}"
+                <a class="rel-chip {{if eq .Kind "belongs_to"}}out{{else}}in{{end}}" href="{{$.AdminPath}}/tables/{{.Other}}" data-table="{{.Other}}"
                    title="{{$.table}}.{{.Field}} → {{.Other}}.{{.OtherField}}">
                     <span class="rel-chip-arrow">{{if eq .Kind "belongs_to"}}→{{else}}←{{end}}</span>
                     {{.Other}}
@@ -222,7 +222,7 @@
 {{end}}
 
 {{define "admin_js"}}
-<script src="{{$.static_url}}/admin/components/jodit_editor_docache.min.js" async></script>
-<script src="{{$.static_url}}/admin/components/DataTable.js" type="module"></script>
-<script src="{{$.static_url}}/admin/js/single_table.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/components/jodit_editor_docache.min.js" async></script>
+<script src="{{$.StaticUrl}}/admin/components/DataTable.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/js/single_table.js" type="module"></script>
 {{end}}

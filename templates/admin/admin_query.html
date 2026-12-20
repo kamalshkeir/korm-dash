@@ -3,7 +3,7 @@
 {{define "admin_title"}}SQL Studio{{end}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/query.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/query.css">
 {{end}}
 
 {{define "admin_main_content"}}
@@ -11,7 +11,7 @@
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
         <app-header titre="SQL Studio" username="{{.User.Username}}" email="{{.User.Email}}"
-            logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"></app-header>
+            logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"></app-header>
         <div class="content-area">
 
             <div class="page-head query-page-head">
@@ -162,5 +162,5 @@
 {{end}}
 
 {{define "admin_js"}}
-<script src="{{$.static_url}}/admin/js/query.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/js/query.js" type="module"></script>
 {{end}}

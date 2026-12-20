@@ -1,7 +1,7 @@
 {{template "admin_base" .}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/tables.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/tables.css">
 {{end}}
 
 {{define "admin_title"}}Tables{{end}}
@@ -10,7 +10,7 @@
 <div class="app-layout">
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
-        <app-header titre="Tables" username="{{.User.Username}}" email="{{.User.Email}}" logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"></app-header>
+        <app-header titre="Tables" username="{{.User.Username}}" email="{{.User.Email}}" logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"></app-header>
         <div class="content-area">
 
             <div class="page-head">
@@ -103,7 +103,7 @@
 
 {{define "admin_js"}}
 <script>
-    var adminPath = "{{$.admin_path}}"
+    var adminPath = "{{$.AdminPath}}"
 </script>
-<script src="{{$.static_url}}/admin/js/tables.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/js/tables.js" type="module"></script>
 {{end}}

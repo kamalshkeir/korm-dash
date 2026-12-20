@@ -1,7 +1,7 @@
 {{template "admin_base" .}}
 
 {{define "admin_css"}}
-<link rel="stylesheet" href="{{$.static_url}}/admin/css/pages/kanban.css">
+<link rel="stylesheet" href="{{$.StaticUrl}}/admin/css/pages/kanban.css">
 <style>
     .boards-grid {
         display: grid;
@@ -122,7 +122,7 @@
     <nav-bar id="mainNav"></nav-bar>
     <main class="main-content">
         <app-header titre="My Kanban Boards" username="{{.User.Username}}" email="{{.User.Email}}"
-            logout="{{$.admin_path}}/logout" restart="{{$.admin_path}}/restart"></app-header>
+            logout="{{$.AdminPath}}/logout" restart="{{$.AdminPath}}/restart"></app-header>
         <div class="content-area">
 
             <div class="boards-grid">
@@ -135,7 +135,7 @@
                 </button>
 
                 {{range .Boards}}
-                <div class="board-card" data-url="{{$.admin_path}}/kanbans/{{.Id}}" onclick="goToBoard(event)">
+                <div class="board-card" data-url="{{$.AdminPath}}/kanbans/{{.Id}}" onclick="goToBoard(event)">
                     <button class="delete-board-btn" data-id="{{.Id}}" onclick="deleteBoard(event)"
                         title="Delete Board">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -161,9 +161,9 @@
 {{end}}
 
 {{define "admin_js"}}
-<script src="{{$.static_url}}/admin/components/Modal.js" type="module"></script>
+<script src="{{$.StaticUrl}}/admin/components/Modal.js" type="module"></script>
 <script>
-    var adminPath = "{{$.admin_path}}"
+    var adminPath = "{{$.AdminPath}}"
 
     function goToBoard(event) {
         const url = event.currentTarget.dataset.url;
@@ -320,5 +320,5 @@
         });
     }
 </script>
-<script src="{{$.static_url}}/admin/js/kanban.js"></script>
+<script src="{{$.StaticUrl}}/admin/js/kanban.js"></script>
 {{end}}
