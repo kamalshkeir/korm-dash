@@ -102,7 +102,7 @@
                         {{range .RelPreview}}
                         <span class="rel-chip {{if eq .Kind `belongs_to`}}out{{else}}in{{end}}" data-table="{{.Other}}"
                             title="{{$.Other}}">
-                            <span class="rel-chip-arrow">{{if eq .Kind "belongs_to"}}→{{else}}←{{end}}</span>
+                            <span class="rel-chip-arrow">{{if eq .Kind `belongs_to`}}→{{else}}←{{end}}</span>
                             {{.Other}}
                         </span>
                         {{end}}
