@@ -102,7 +102,7 @@
                     Related tables
                 </span>
                 {{range .Relations}}
-                <a class="rel-chip {{if eq .Kind " belongs_to"}}out{{else}}in{{end}}"
+                <a class="rel-chip {{if eq .Kind `belongs_to`}}out{{else}}in{{end}}"
                     href="{{$.AdminPath}}/tables/{{.Other}}" data-table="{{.Other}}"
                     title="{{$.Table}}.{{.Field}} → {{.Other}}.{{.OtherField}}">
                     <span class="rel-chip-arrow">{{if eq .Kind "belongs_to"}}→{{else}}←{{end}}</span>
